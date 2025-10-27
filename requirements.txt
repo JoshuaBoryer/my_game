@@ -1,0 +1,73 @@
+"""
+DATABASE REQUIREMENTS
+
+
+
+PLAYER
+
+Database must store information about the player 
+    - Unique ID
+    - Username
+    - Gold 
+    - level
+The database must prevent duplicate player IDs
+
+
+
+LEVELING 
+
+Each player must have:
+Current experience points, current level
+When a player gains experience, their record must update accordingly.
+Foreign keys must ensure that leveling records can only exist for valid players.
+
+
+
+WEAPON_HAS
+
+Each players inventory (via WEAPON_HAS) must record which weapons the player owns.
+The database must store information about available weapons:
+
+
+
+WEAPONS
+
+Weapon ID, description, damage, effect
+
+Foreign key constraints must maintain referential integrity between PLAYER, WEAPON_HAS, and WEAPON.
+
+
+
+ARMOR
+
+The database must record armor stats (description, absorb, shielding).
+
+A player can equip multiple or specific armor pieces depending on the game logic.
+
+
+
+ITEM DROPS AND LOOT TRACKING
+
+The database should be designed to support future tables like ITEM_DROP or CHEST.
+
+These could store:
+Drop source (enemy, chest)
+Item type
+Drop chance
+Associated player who received it
+
+
+
+SAVE AND LOAD GAME STATE
+
+The database must store all data necessary to resume the game at any time.
+This includes player stats, inventory, and progress.
+
+
+
+DELETION AND CASCADING
+
+When a player is deleted:
+All related data (leveling, weapons, inventory) should be deleted automatically (via cascading deletes).
+
+"""
